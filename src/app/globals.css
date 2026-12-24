@@ -1,0 +1,46 @@
+@import '@fontsource/ibm-plex-sans/400.css';
+@import '@fontsource/ibm-plex-sans/500.css';
+@import '@fontsource/ibm-plex-sans/600.css';
+@import '@fontsource/ibm-plex-sans/700.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { color-scheme: dark; }
+
+html, body { background: #0A1430; color: #E4EAFF; }
+body { font-feature-settings: 'tnum' 1, 'zero' 0; -webkit-font-smoothing: antialiased; }
+
+* { scrollbar-width: thin; scrollbar-color: #2E3F78 transparent; }
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-thumb { background: #2E3F78; border-radius: 4px; }
+
+:focus-visible { outline: 2px solid #4C6BFF; outline-offset: 2px; border-radius: 4px; }
+
+@layer components {
+  .num { font-variant-numeric: tabular-nums; }
+  .field {
+    @apply w-full rounded-md border border-rule bg-ink px-3 py-2 text-sm text-fg placeholder:text-fg-faint
+      transition-colors focus:border-tide focus:outline-none disabled:opacity-40;
+  }
+  .label { @apply mb-1 block text-xs font-medium text-fg-muted; }
+  .btn {
+    @apply inline-flex items-center justify-center gap-1.5 rounded-md px-3 py-2 text-sm font-medium
+      transition-colors disabled:cursor-not-allowed disabled:opacity-40;
+  }
+  .btn-primary { @apply btn bg-tide text-white hover:bg-tide-hover; }
+  .btn-ghost { @apply btn text-fg-muted hover:bg-ink-3 hover:text-fg; }
+  .btn-line { @apply btn border border-rule text-fg hover:border-rule-strong hover:bg-ink-3; }
+  .btn-danger { @apply btn border border-loss/40 text-loss hover:bg-loss-soft; }
+  .panel { @apply rounded-lg border border-rule bg-ink-2; }
+  .tbl { @apply w-full text-sm; }
+  .tbl th { @apply sticky top-0 z-10 whitespace-nowrap bg-ink-2 px-3 py-2 text-left text-xs font-medium text-fg-muted border-b border-rule; }
+  .tbl td { @apply px-3 py-2 border-b border-rule/60 align-middle; }
+  .tbl tbody tr { @apply transition-colors hover:bg-ink-3/60; }
+  .tbl .r { @apply text-right; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-up, .animate-down, .animate-pulse2 { animation: none !important; }
+}
