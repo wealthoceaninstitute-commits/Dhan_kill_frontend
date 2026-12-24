@@ -2,7 +2,7 @@
 import { useRouter } from 'next/navigation'
 import { useEffect, useState } from 'react'
 import { Wordmark } from '@/components/shell/AppShell'
-import { Api, BLOCKED_KEY, errorText, TOKEN_KEY } from '@/lib/api'
+import { Api, API_BASE, BLOCKED_KEY, errorText, TOKEN_KEY } from '@/lib/api'
 import type { AuthConfig } from '@/types'
 
 type Mode = 'in' | 'up' | 'forgot'
@@ -17,11 +17,12 @@ export default function LoginPage() {
   const [error, setError] = useState('')
   const [notice, setNotice] = useState('')
   const [busy, setBusy] = useState(false)
+  const [offline, setOffline] = useState(false)
 
   useEffect(() => {
     const m = sessionStorage.getItem(BLOCKED_KEY)
     if (m) { setNotice(m); sessionStorage.removeItem(BLOCKED_KEY) }
-    Api.authConfig().then(setCfg).catch(() => {})
+    Api.authConfig().then(setCfg).catch(() => setOffline(true))
   }, [])
 
   const go = (m: Mode) => { setMode(m); setError('') }
@@ -63,6 +64,7 @@ export default function LoginPage() {
         <h1 className="mb-1 text-2xl font-semibold tracking-tight">{title}</h1>
         <p className="mb-6 text-sm text-fg-muted">{sub}</p>
         {notice && <p className="mb-4 rounded-md border border-warn/40 bg-warn-soft px-3 py-2 text-sm text-fg" role="status">{notice}</p>}
+        {offline && <p className="mb-4 break-all rounded-md border border-loss/40 bg-loss-soft px-3 py-2 text-sm text-fg" role="alert">Can’t reach the server at {API_BASE}, so sign-in and sign-up won’t work.</p>}
         <form onSubmit={submit} className="space-y-3">
           {mode === 'up' && <label className="block"><span className="label">Name</span><input required className="field" value={name} onChange={e => setName(e.target.value)} autoComplete="name" /></label>}
           <label className="block"><span className="label">Email</span><input required type="email" className="field" value={email} onChange={e => setEmail(e.target.value)} autoComplete="email" /></label>
